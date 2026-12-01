@@ -29,11 +29,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg">
-  <img src="./assets/toolkit-light.svg" alt="Toolkit: TypeScript, Next.js, React, Supabase, Postgres, Cloudflare, Python, Kotlin, iOS and Android, LLM agents, MCP." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-v2-dark.svg">
+  <img src="./assets/toolkit-v2-light.svg" alt="Toolkit: TypeScript, Next.js, React, Supabase, Postgres, Cloudflare, Python, Kotlin, iOS and Android, LLM agents, MCP." width="100%">
 </picture>
 
-<p>
-  <a href="https://www.linkedin.com/in/aaron-rosner/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-linkedin-dark.svg"><img src="./assets/link-linkedin-light.svg" alt="LinkedIn" width="49%"></picture></a>
-  <a href="mailto:softwaresav@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-email-dark.svg"><img src="./assets/link-email-light.svg" alt="Email softwaresav@gmail.com" width="49%"></picture></a>
-</p>
+<p><a href="https://www.linkedin.com/in/aaron-rosner/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-linkedin-v2-dark.svg"><img src="./assets/link-linkedin-v2-light.svg" alt="LinkedIn" width="50%"></picture></a><a href="mailto:softwaresav@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-email-v2-dark.svg"><img src="./assets/link-email-v2-light.svg" alt="Email softwaresav@gmail.com" width="50%"></picture></a></p>
