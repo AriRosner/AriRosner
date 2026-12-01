@@ -30,7 +30,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg">
-  <img src="./assets/toolkit-light.svg" alt="Toolkit: TypeScript, Next.js, React, Supabase, Postgres, Cloudflare, Python, Kotlin, iOS and Android, LLM agents, MCP, Claude." width="100%">
+  <img src="./assets/toolkit-light.svg" alt="Toolkit: TypeScript, Next.js, React, Supabase, Postgres, Cloudflare, Python, Kotlin, iOS and Android, LLM agents, MCP." width="100%">
 </picture>
 
 <p>
