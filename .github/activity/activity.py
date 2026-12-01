@@ -1,12 +1,13 @@
 """Draw the 'A year of shipping' strip from the public contribution calendar.
 
 Standard library only, so the daily workflow needs no installs.
-Run:  GH_TOKEN=... python3 .github/activity/activity.py
+Run:  python3 .github/activity/activity.py   (GH_TOKEN only needed for the API fallback)
 Writes assets/activity-dark.svg and assets/activity-light.svg.
 """
 import datetime as dt
 import json
 import os
+import re
 import urllib.request
 from pathlib import Path
 
@@ -27,7 +28,38 @@ QUERY = """query($u: String!) { user(login: $u) { contributionsCollection {
     weeks { contributionDays { date contributionCount } } } } } }"""
 
 
+def fetch_public():
+    """The calendar exactly as visitors see it on the profile page. The API's
+    contributionCalendar can undercount it, so this is the primary source."""
+    req = urllib.request.Request(
+        f"https://github.com/users/{USER}/contributions",
+        headers={"User-Agent": "Mozilla/5.0 (profile-activity)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        page = r.read().decode("utf-8")
+    dates = dict((cid, d) for d, cid in re.findall(
+        r'<td[^>]*data-date="(\d{4}-\d\d-\d\d)"[^>]*id="([^"]+)"', page))
+    counts = {}
+    for cid, tip in re.findall(r'<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)</tool-tip>', page):
+        if cid in dates:
+            m = re.match(r"\s*([\d,]+) contributions?", tip)
+            counts[dates[cid]] = int(m.group(1).replace(",", "")) if m else 0
+    if len(counts) < 300:
+        raise ValueError(f"only {len(counts)} days parsed from the public page")
+    weeks = {}
+    for d, c in counts.items():
+        day = dt.date.fromisoformat(d)
+        sunday = day - dt.timedelta(days=(day.weekday() + 1) % 7)
+        weeks.setdefault(sunday, []).append({"date": d, "contributionCount": c})
+    return {"totalContributions": sum(counts.values()),
+            "weeks": [{"contributionDays": sorted(weeks[k], key=lambda x: x["date"])}
+                      for k in sorted(weeks)]}
+
+
 def fetch():
+    try:
+        return fetch_public()
+    except Exception as e:  # page markup changed or fetch failed: use the API
+        print(f"public page unavailable ({e}); falling back to the API")
     body = json.dumps({"query": QUERY, "variables": {"u": USER}}).encode()
     req = urllib.request.Request(
         "https://api.github.com/graphql", data=body,
