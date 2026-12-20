@@ -10,35 +10,37 @@
 <text x="64" y="280" font-family="DI" font-size="30" fill="#8C887F">contributions in the last year</text>
 <text x="64" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">MOSTLY IN PRIVATE REPOS</text>
 <line x1="452" y1="292.5" x2="1136" y2="292.5" stroke="#2A2A27"/>
-<rect x="457.7" y="290" width="15.9" height="2" fill="#2A2A27"/>
-<rect x="485.1" y="288.0" width="15.9" height="4.0" rx="3.0" fill="#EEEAE1"/>
-<rect x="512.5" y="288.0" width="15.9" height="4.0" rx="3.0" fill="#EEEAE1"/>
-<rect x="539.8" y="288.0" width="15.9" height="4.0" rx="3.0" fill="#EEEAE1"/>
-<rect x="567.2" y="234.2" width="15.9" height="57.8" rx="3.0" fill="#EEEAE1"/>
-<rect x="594.5" y="288.0" width="15.9" height="4.0" rx="3.0" fill="#EEEAE1"/>
-<rect x="621.9" y="260.7" width="15.9" height="31.3" rx="3.0" fill="#EEEAE1"/>
-<rect x="649.3" y="255.1" width="15.9" height="36.9" rx="3.0" fill="#EEEAE1"/>
-<rect x="676.6" y="236.1" width="15.9" height="55.9" rx="3.0" fill="#EEEAE1"/>
-<rect x="704.0" y="222.2" width="15.9" height="69.8" rx="3.0" fill="#EEEAE1"/>
-<rect x="731.3" y="182.4" width="15.9" height="109.6" rx="3.0" fill="#EEEAE1"/>
-<rect x="758.7" y="150.0" width="15.9" height="142.0" rx="3.0" fill="#EEEAE1"/>
-<rect x="786.1" y="290" width="15.9" height="2" fill="#2A2A27"/>
-<rect x="813.4" y="290" width="15.9" height="2" fill="#2A2A27"/>
-<rect x="840.8" y="279.5" width="15.9" height="12.5" rx="3.0" fill="#EEEAE1"/>
-<rect x="868.1" y="236.5" width="15.9" height="55.5" rx="3.0" fill="#EEEAE1"/>
-<rect x="895.5" y="233.8" width="15.9" height="58.2" rx="3.0" fill="#EEEAE1"/>
-<rect x="922.9" y="258.0" width="15.9" height="34.0" rx="3.0" fill="#EEEAE1"/>
-<rect x="950.2" y="254.9" width="15.9" height="37.1" rx="3.0" fill="#EEEAE1"/>
-<rect x="977.6" y="265.0" width="15.9" height="27.0" rx="3.0" fill="#EEEAE1"/>
-<rect x="1004.9" y="237.6" width="15.9" height="54.4" rx="3.0" fill="#EEEAE1"/>
-<rect x="1032.3" y="162.2" width="15.9" height="129.8" rx="3.0" fill="#EEEAE1"/>
-<rect x="1059.7" y="173.3" width="15.9" height="118.7" rx="3.0" fill="#EEEAE1"/>
-<rect x="1087.0" y="252.6" width="15.9" height="39.4" rx="3.0" fill="#EEEAE1"/>
-<rect x="1114.4" y="254.4" width="15.9" height="37.6" rx="3.0" fill="#FF6A3D"/>
+<rect x="457.5" y="290" width="15.3" height="2" fill="#2A2A27"/>
+<rect x="483.8" y="288.0" width="15.3" height="4.0" rx="3.0" fill="#EEEAE1"/>
+<rect x="510.1" y="288.0" width="15.3" height="4.0" rx="3.0" fill="#EEEAE1"/>
+<rect x="536.4" y="288.0" width="15.3" height="4.0" rx="3.0" fill="#EEEAE1"/>
+<rect x="562.8" y="234.2" width="15.3" height="57.8" rx="3.0" fill="#EEEAE1"/>
+<rect x="589.1" y="288.0" width="15.3" height="4.0" rx="3.0" fill="#EEEAE1"/>
+<rect x="615.4" y="260.7" width="15.3" height="31.3" rx="3.0" fill="#EEEAE1"/>
+<rect x="641.7" y="255.1" width="15.3" height="36.9" rx="3.0" fill="#EEEAE1"/>
+<rect x="668.0" y="236.1" width="15.3" height="55.9" rx="3.0" fill="#EEEAE1"/>
+<rect x="694.3" y="222.2" width="15.3" height="69.8" rx="3.0" fill="#EEEAE1"/>
+<rect x="720.6" y="182.4" width="15.3" height="109.6" rx="3.0" fill="#EEEAE1"/>
+<rect x="746.9" y="150.0" width="15.3" height="142.0" rx="3.0" fill="#EEEAE1"/>
+<rect x="773.2" y="290" width="15.3" height="2" fill="#2A2A27"/>
+<rect x="799.5" y="290" width="15.3" height="2" fill="#2A2A27"/>
+<rect x="825.8" y="279.5" width="15.3" height="12.5" rx="3.0" fill="#EEEAE1"/>
+<rect x="852.1" y="236.5" width="15.3" height="55.5" rx="3.0" fill="#EEEAE1"/>
+<rect x="878.4" y="233.8" width="15.3" height="58.2" rx="3.0" fill="#EEEAE1"/>
+<rect x="904.8" y="258.0" width="15.3" height="34.0" rx="3.0" fill="#EEEAE1"/>
+<rect x="931.1" y="254.9" width="15.3" height="37.1" rx="3.0" fill="#EEEAE1"/>
+<rect x="957.4" y="265.0" width="15.3" height="27.0" rx="3.0" fill="#EEEAE1"/>
+<rect x="983.7" y="237.6" width="15.3" height="54.4" rx="3.0" fill="#EEEAE1"/>
+<rect x="1010.0" y="162.2" width="15.3" height="129.8" rx="3.0" fill="#EEEAE1"/>
+<rect x="1036.3" y="173.3" width="15.3" height="118.7" rx="3.0" fill="#EEEAE1"/>
+<rect x="1062.6" y="252.6" width="15.3" height="39.4" rx="3.0" fill="#EEEAE1"/>
+<rect x="1088.9" y="254.4" width="15.3" height="37.6" rx="3.0" fill="#EEEAE1"/>
+<rect x="1115.2" y="290" width="15.3" height="2" fill="#2A2A27"/>
 <text x="452.0" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">JUN</text>
-<text x="588.8" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">AUG</text>
-<text x="725.6" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">SEP</text>
-<text x="835.0" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">OCT</text>
-<text x="944.5" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">NOV</text>
+<text x="583.5" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">AUG</text>
+<text x="715.1" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">SEP</text>
+<text x="820.3" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">OCT</text>
+<text x="925.5" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">NOV</text>
+<text x="1057.1" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#8C887F">DEC</text>
 <text x="1136.0" y="322" font-family="M" font-size="13" letter-spacing="1.2" fill="#FF6A3D" text-anchor="end">NOW</text>
 </svg>
