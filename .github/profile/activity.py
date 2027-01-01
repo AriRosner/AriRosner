@@ -2,7 +2,7 @@
 
 Standard library only, so the daily workflow needs no installs.
 Run:  python3 .github/profile/activity.py   (GH_TOKEN only needed for the API fallback)
-Writes assets/activity.svg and the phone-sized assets/activity-small.svg.
+Writes assets/activity.svg and the phone-sized assets/activity-small.svg, in the AR Coding colours.
 """
 import datetime as dt
 import json
@@ -15,12 +15,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 USER = os.environ.get("PROFILE_USER", "AriRosner")
 
-BG = "#060913"  # every README panel shares this, so they read as one dark page
+BG = "#06110D"  # every README panel shares this ink, so they read as one dark page
 # Tower colours from quiet days to the busiest: (top, front, side)
-RAMP = [("#1B3FA8", "#12297A", "#0B1B54"), ("#1F63EE", "#1546B4", "#0D2F80"),
-        ("#3D8BFF", "#2160D6", "#15439E"), ("#7CC8FF", "#3F8BE0", "#2664B4"),
-        ("#FFFFFF", "#A9CCF8", "#6E9FE0")]
-EMPTY = "#0F1938"
+RAMP = [("#17604A", "#0F4334", "#0A2E24"), ("#1E8A66", "#14614A", "#0D4434"),
+        ("#27BD86", "#188A62", "#116247"), ("#35F2A0", "#22B07E", "#17805C"),
+        ("#F4F5F0", "#A5E9CC", "#66C9A0")]
+EMPTY = "#0B2A21"
+LINE = "#35F2A0"  # the grid behind every panel: a line every 25 px, a stronger one every 100
 
 QUERY = """query($u: String!) { user(login: $u) { contributionsCollection {
   contributionCalendar { totalContributions
@@ -89,10 +90,10 @@ def render(cal, fonts, small):
     total = cal["totalContributions"]
     if small:
         W, most, left, top, ax, ay, bx, by, tall = 640, 18, 104, 300, 26.5, 4.6, -11, 13, 150
-        head, size, note, label = ["%s contributions" % f"{total:,}", "in the last year"], 47, 27, 24
+        head, size, note, label = ["%s contributions" % f"{total:,}", "in the last year"], 47, 27, 19
     else:
         W, most, left, top, ax, ay, bx, by, tall = 1200, 32, 168, 330, 0, 5.2, -14.5, 15.5, 190
-        head, size, note, label = ["%s contributions in the last year" % f"{total:,}"], 50, 28, 22
+        head, size, note, label = ["%s contributions in the last year" % f"{total:,}"], 50, 26, 15
     weeks = recent_weeks(cal, most)
     n = len(weeks)
     ax = (W - left - (32 if small else 64)) / n
@@ -124,21 +125,26 @@ def render(cal, fonts, small):
         last = month
     for w, name in months:
         x, y = left + w * ax + 7 * bx, top + w * ay + 7 * by + label + 12
-        out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="H,sans-serif" font-size="{label}" fill="#8FA9DC">{name}</text>')
+        out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="M,monospace" font-size="{label}" fill="#9DB5A9">{name}</text>')
     css = "".join(f".t{i}{{fill:{t}}}.f{i}{{fill:{f}}}.s{i}{{fill:{s}}}" for i, (t, f, s) in enumerate(RAMP))
     css += (f".e{{fill:{EMPTY}}}g{{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards}}"
             "@keyframes up{from{opacity:0;transform:translateY(26px)}}@media(prefers-reduced-motion:reduce){g{animation:none}}")
+    u = W / (24 if small else 48)  # one grid square, the same size as in the other panels
+    grid = "".join(f"M0 {i * u + .5:.3f}H{u * 4:.3f}M{i * u + .5:.3f} 0V{u * 4:.3f}" for i in (1, 2, 3))
     y, title = (62 if small else 92), []
     for line in head:
-        title.append(f'<text x="{x0}" y="{y}" font-family="A,sans-serif" font-size="{size}" fill="#fff">{line}</text>')
+        title.append(f'<text x="{x0}" y="{y}" font-family="D,sans-serif" font-weight="600" letter-spacing="{-size * .04:.2f}" font-size="{size}" fill="#F4F5F0">{line}</text>')
         y += round(size * 1.08)
-    title.append(f'<text x="{x0}" y="{y - (8 if small else 12)}" font-family="H,sans-serif" font-size="{note}" fill="#A9BEEA">'
+    title.append(f'<text x="{x0}" y="{y - (8 if small else 12)}" font-family="S,sans-serif" font-size="{note}" fill="#9DB5A9">'
                  "Most of them in private repositories.</text>")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-labelledby="t">
 <title id="t">{total:,} contributions in the last year, most of them in private repositories.</title>
-<!-- Subsets of Anybody and Hanken Grotesk, embedded under the SIL Open Font License 1.1 (openfontlicense.org). -->
+<!-- Funnel Display, Funnel Sans and Martian Mono, embedded under the SIL Open Font License 1.1 (openfontlicense.org). -->
 <style>{fonts}{css}</style>
-<rect width="{W}" height="{H}" fill="{BG}"/>
+<defs><pattern id="g" width="{u * 4:.3f}" height="{u * 4:.3f}" patternUnits="userSpaceOnUse">
+<path d="M0 .5H{u * 4:.3f}M.5 0V{u * 4:.3f}" stroke="{LINE}" stroke-opacity=".08"/>
+<path d="{grid}" stroke="{LINE}" stroke-opacity=".04"/></pattern></defs>
+<rect width="{W}" height="{H}" fill="{BG}"/><rect width="{W}" height="{H}" fill="url(#g)"/>
 {chr(10).join(title)}
 {chr(10).join(out)}
 </svg>
