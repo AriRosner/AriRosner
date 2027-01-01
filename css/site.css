@@ -68,7 +68,9 @@ img,svg,canvas{display:block}
 /* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--u);align-items:center;min-height:min(100svh - 6rem,56rem);padding-block:clamp(2rem,5vw,4rem) clamp(3rem,6vw,5rem)}
 .hero h1{font-size:clamp(2.9rem,6.7vw,7rem);line-height:.94;letter-spacing:-.045em}
-.hero h1 .line{display:block;overflow:clip;padding-bottom:.08em;margin-bottom:-.08em}
+/* Each line rises out of a mask. The mask is given room below the baseline so that descenders are not cut off. */
+.hero h1 .line{display:block}
+.hero h1 .line-mask{padding-bottom:.2em;margin-bottom:-.2em}
 .lead{max-width:34rem;margin-top:clamp(1.25rem,2.4vw,2.25rem);font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.5;color:var(--moss)}
 .actions{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin-top:clamp(1.75rem,3vw,2.75rem)}
 .button{display:inline-flex;align-items:center;min-height:3.5rem;padding:.9rem 1.6rem;border-radius:.5rem;background:var(--signal);color:var(--ink);font:600 1.0625rem/1.2 var(--text);text-decoration:none;transition:background .2s,transform .2s var(--ease)}
