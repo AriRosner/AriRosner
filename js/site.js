@@ -6,7 +6,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const html = document.documentElement, home = document.body.classList.contains("home");
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 // Smooth wheel scrolling, driven from the same clock as the animations.
 let lenis;
@@ -21,24 +20,22 @@ if (Lenis && gsap && !still) {
 
 // The five layers, bottom first, as the page names them.
 const names = $$(".layers li").reverse().map(li => [$(".mono", li).textContent, $("h3", li).textContent]);
-// A small tag that names the plate that has just landed, or the one the camera is about to pass.
+// A small tag under the mark that names each plate as it lands.
 const tag = document.createElement("p");
 tag.className = "readout mono"; tag.setAttribute("aria-hidden", "true");
 tag.append(document.createElement("span"), document.createElement("b"));
-const say = (i, low) => {
+const say = i => {
   tag.classList.toggle("on", i >= 0 && !!names[i]);
-  tag.classList.toggle("low", !!low);
   if (names[i]) [tag.firstChild.textContent, tag.lastChild.textContent] = names[i];
 };
 
 // The 3D mark. On a first visit to the home page it is put together on screen before the page appears.
 const canvas = $("#stage");
-let opening = html.classList.contains("opening"), reveal = () => {};
+let opening = html.classList.contains("opening"), shown = false, reveal = () => {};
 const stage = canvas && $("[data-stage]") ? createStage(canvas, {
   still, opening,
-  onPlate: i => say(i, true),
-  onReveal: () => { say(-1, true); reveal(); },
-  onGate: i => say(i),
+  onPlate: i => shown || say(i),
+  onReveal: () => { shown = true; say(-1); reveal(); },
 }) : null;
 const field = stage && createField({ still });
 if (stage) {
@@ -84,40 +81,26 @@ if (gsap && !still) {
   // The headline rises line by line, on arrival or once the opening has put the mark together.
   const h1 = $(".hero h1");
   reveal = () => document.fonts.ready.then(() => {
-    const late = opening ? .5 : .15;
+    const late = opening ? .75 : .15;
     html.classList.toggle("opening", false);
     lenis?.start();
     if (!h1) return;
     const split = SplitText.create(h1, { type: "lines", mask: "lines", linesClass: "line" });
     gsap.from(split.lines, { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: .09, delay: late });
     gsap.from(".lead, .actions, .spec", { opacity: 0, y: 14, duration: .9, ease: "power3.out", stagger: .08, delay: late + .4 });
-    if (opening) gsap.from(".bar", { opacity: 0, duration: .9, ease: "power2.out", delay: .2 });
+    if (opening) gsap.from(".bar, main", { opacity: 0, duration: .9, ease: "power2.out", delay: .2, clearProps: "opacity" });
   });
   if (!opening) reveal();
 
-  // The dive: the top of the page holds still while the camera goes through the hole in the R,
-  // past the five plates, and comes out at the statement.
-  const head = $("header");
-  if (home && stage && head) {
-    html.classList.add("diving");
-    const at = { p: 0 };
-    gsap.timeline({ scrollTrigger: {
-      trigger: head, pin: true, scrub: .35, invalidateOnRefresh: true,
-      start: () => head.offsetHeight > innerHeight ? "bottom bottom" : "top top",
-      end: () => "+=" + Math.round(innerHeight * 1.3),
-    } })
-      .to(at, { p: 1, duration: 1, ease: "none", onUpdate: () => { stage.dive(at.p); field?.gain(clamp(at.p * 4) * clamp((1 - at.p) * 6)); } }, 0)
-      .to(".hero > div:first-child", { y: -36, duration: .15, ease: "power1.in" }, 0)
-      .to("header > .wrap", { autoAlpha: 0, duration: .15, ease: "power1.in" }, 0);
-  }
-
-  // The field rushes past while the mark is being put together.
-  if (opening && field) {
-    const rush = () => {
-      field.warp(Math.pow(1 - clamp(stage.boot * 1.25), 2));
-      if (stage.boot >= 1) { field.warp(0); gsap.ticker.remove(rush); }
-    };
-    gsap.ticker.add(rush);
+  // The example run: its steps complete one after another as it is scrolled through.
+  const run = $(".run");
+  if (run) {
+    const rows = $$("li", run);
+    run.classList.add("live");
+    ScrollTrigger.create({ trigger: run, start: "top 72%", end: "bottom 62%", onUpdate: self => {
+      const done = Math.ceil(self.progress * rows.length);
+      rows.forEach((li, i) => li.classList.toggle("done", i < done));
+    } });
   }
 
   // The statement brightens word by word as it is read.
@@ -141,3 +124,10 @@ if (parts && matchMedia("(hover: hover)").matches) parts.addEventListener("point
     li.style.setProperty("--my", e.clientY - r.top + "px");
   }
 }, { passive: true });
+
+// The six drawings are drawn as each part comes into view.
+if (parts && !still && "IntersectionObserver" in window) {
+  parts.classList.add("draws");
+  const seen = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { threshold: .35 });
+  for (const li of parts.children) seen.observe(li);
+}

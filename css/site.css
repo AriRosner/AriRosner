@@ -41,20 +41,17 @@ img,svg,canvas{display:block}
 
 /* The mark is drawn on a fixed canvas above the page. It stays inside its [data-stage] box, so it never covers text. */
 #stage{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-/* Depth behind the text: registration marks that the page travels through. */
+/* Depth behind the text: faint registration marks that drift slowly. */
 #field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 /* The mark can be dragged round. */
 .gl .hero-stage,.gl .contact-stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gl .grabbing{cursor:grabbing}
 
 /* The opening: the page waits out of sight while the mark is put together. */
-.opening .bar>*,.opening .hero>div:first-child,.opening .spec{visibility:hidden}
-/* The dive ends at the statement, which comes up under the last plates. */
-.diving main{margin-top:-80vh}
-.readout{position:fixed;z-index:3;left:50%;top:clamp(1.5rem,9vh,5.5rem);translate:-50% .5rem;display:flex;gap:.9rem;align-items:baseline;white-space:nowrap;
+.opening .bar>*,.opening .hero>div:first-child,.opening .spec,.opening main{visibility:hidden}
+.readout{position:fixed;z-index:3;left:50%;bottom:clamp(2rem,11vh,7rem);translate:-50% .5rem;display:flex;gap:.9rem;align-items:baseline;white-space:nowrap;
   padding:.55rem .95rem;border:1px solid var(--rule);border-radius:.4rem;background:var(--deep);color:var(--signal);opacity:0;pointer-events:none;transition:opacity .25s,translate .35s var(--ease)}
 .readout b{font-weight:400;color:var(--porcelain)}
-.readout.low{top:auto;bottom:clamp(2rem,11vh,7rem)}
 .readout.on{opacity:1;translate:-50% 0}
 
 /* Header */
@@ -67,7 +64,7 @@ img,svg,canvas{display:block}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--u);align-items:center;min-height:min(100svh - 6rem,56rem);padding-block:clamp(2rem,5vw,4rem) clamp(3rem,6vw,5rem)}
-.hero h1{font-size:clamp(2.9rem,6.7vw,7rem);line-height:.94;letter-spacing:-.045em}
+.hero h1{font-size:clamp(2.9rem,6.7vw,6rem);line-height:.94;letter-spacing:-.045em}
 /* Each line rises out of a mask. The mask is given room below the baseline so that descenders are not cut off. */
 .hero h1 .line{display:block}
 .hero h1 .line-mask{padding-bottom:.2em;margin-bottom:-.2em}
@@ -103,6 +100,21 @@ img,svg,canvas{display:block}
 .layers h3{margin-top:.8rem;font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.02}
 .layers li p{max-width:30rem;margin-top:1rem;color:var(--moss);font-size:1.1875rem;line-height:1.5}
 
+/* An example run: the five layers handling one invoice */
+.example{padding-top:var(--section)}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem var(--u);align-items:start}
+.pair h2{font-size:clamp(2.2rem,4.6vw,4.25rem);line-height:.98;letter-spacing:-.045em}
+.pair .intro{margin-top:1.5rem}
+.note{margin-top:1.5rem;color:var(--moss)}
+.run{padding:1.25rem 1.75rem .5rem;border:1px solid var(--rule);border-radius:.75rem;background:var(--deep)}
+.run-head{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1.1rem;color:var(--moss)}
+.run li{display:grid;grid-template-columns:3.25rem minmax(0,1fr) 6.5rem;gap:.25rem 1.25rem;align-items:baseline;padding-block:1rem;border-top:1px solid var(--rule);transition:opacity .45s}
+.run li p{line-height:1.45}
+.run .when{color:var(--moss)}
+.run .tag{color:var(--signal);text-align:right}
+.run.live li{opacity:.26}
+.run.live li.done{opacity:1}
+
 /* One part at a time */
 .parts,.how,.pricing{padding-block:var(--section)}
 .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem var(--u);align-items:end;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
@@ -112,6 +124,12 @@ img,svg,canvas{display:block}
   background:radial-gradient(24rem circle at var(--mx,50%) var(--my,50%),rgb(53 242 160/.12),#0000 70%)}
 .grid:hover li::after{opacity:1}
 .grid li:not(:nth-child(3n+1)){padding-left:2rem;border-left:1px solid var(--rule)}
+.glyph{width:3.5rem;height:3.5rem;margin-bottom:1.75rem;fill:none;stroke:var(--signal);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.glyph *{stroke-dasharray:1;stroke-dashoffset:0}
+.draws .glyph *{stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)}
+.draws .glyph :nth-child(n+2){transition-delay:.18s}
+.draws .glyph :nth-child(n+4){transition-delay:.36s}
+.draws .in .glyph *{stroke-dashoffset:0}
 .grid h3{font-size:clamp(1.6rem,2.3vw,2.25rem);line-height:1.05}
 .grid p{margin-top:1rem;line-height:1.5}
 .grid p+p{margin-top:.7rem;color:var(--moss);font-size:1rem}
@@ -199,7 +217,10 @@ footer{background:var(--deep)}
   .bar{padding-block:1.25rem}
   .bar nav{flex:1 0 100%}
   .bar ul{justify-content:space-between;gap:.1rem .8rem;font-size:.95rem}
-  .hero,.opener,.head,.layers,.split,.contact,.body,.facts>div,.short ul{grid-template-columns:minmax(0,1fr)}
+  .hero,.opener,.head,.layers,.split,.pair,.contact,.body,.facts>div,.short ul{grid-template-columns:minmax(0,1fr)}
+  .run{padding-inline:1.25rem}
+  .run li{grid-template-columns:3.25rem minmax(0,1fr)}
+  .run .tag{grid-column:2;text-align:left}
   .hero{min-height:0;gap:0}
   .hero-stage{order:-1;min-height:44svh;margin-bottom:1rem}
   .opener{gap:1rem}
