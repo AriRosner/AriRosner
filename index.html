@@ -3,87 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ari Rosner: custom software and AI agents</title>
-<meta name="description" content="Ari Rosner builds full-scale custom software, AI agents, automated workflows, integrations and apps. Written quotes in US dollars. New York, USA.">
+<title>AR Coding: custom software and AI agents</title>
+<meta name="description" content="AR Coding builds full-scale custom software, AI agents, automated workflows, integrations and apps. Written quotes in US dollars. New York, USA.">
 <link rel="canonical" href="https://arirosner.github.io/AriRosner/">
-<meta name="theme-color" content="#060913">
-<meta property="og:title" content="Ari Rosner: custom software and AI agents">
-<meta property="og:description" content="Ari Rosner builds full-scale custom software, AI agents, automated workflows, integrations and apps. Written quotes in US dollars. New York, USA.">
+<meta name="theme-color" content="#06110D">
+<meta property="og:title" content="AR Coding: custom software and AI agents">
+<meta property="og:description" content="AR Coding builds full-scale custom software, AI agents, automated workflows, integrations and apps. Written quotes in US dollars. New York, USA.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://arirosner.github.io/AriRosner/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ari Rosner","legalName":"Aaron Daniel Rosner","founder":{"@type":"Person","name":"Aaron Daniel Rosner","alternateName":"Ari Rosner"},"description":"Custom software, AI agents, automated workflows, integrations, web apps, mobile apps and websites, built to a written quote in US dollars.","url":"https://arirosner.github.io/AriRosner/","email":"softwaresav@gmail.com","image":"https://arirosner.github.io/AriRosner/share.png","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"currenciesAccepted":"USD","sameAs":["https://github.com/AriRosner","https://www.linkedin.com/in/aaron-rosner/"]}</script>
-<script src="site.js" defer></script>
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AR Coding","legalName":"AR Coding LLC","founder":{"@type":"Person","name":"Aaron Daniel Rosner","alternateName":"Ari Rosner"},"description":"Custom software, AI agents, automated workflows, integrations, web apps, mobile apps and websites, built to a written quote in US dollars.","url":"https://arirosner.github.io/AriRosner/","email":"softwaresav@gmail.com","logo":"https://arirosner.github.io/AriRosner/brand/ar-coding-mark.svg","image":"https://arirosner.github.io/AriRosner/share.png","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"currenciesAccepted":"USD","sameAs":["https://github.com/AriRosner","https://www.linkedin.com/in/aaron-rosner/"]}</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/site.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
 <header>
 <div class="wrap bar">
-<a class="name" href="./">Ari Rosner</a>
+<a class="logo" href="./" aria-label="AR Coding, home"><svg viewBox="0 0 104 100" aria-hidden="true"><path fill-rule="evenodd" d="M0 100 44 0h26a28 28 0 0 1 13.19 52.7L104 100H86.52L67.16 56H36.84L17.48 100ZM60 16h10a12 12 0 0 1 0 24H60Z"/></svg>AR Coding</a>
 <nav aria-label="Main"><ul>
 <li><a href="./#services">Services</a></li>
 <li><a href="./#how">How it works</a></li>
 <li><a href="./#pricing">Pricing</a></li>
-<li><a href="refunds.html">Refunds</a></li>
+<li><a href="brand.html">Brand</a></li>
 <li><a href="./#contact">Contact</a></li>
 </ul></nav>
 </div>
-<div class="stage">
-<div class="scene" aria-hidden="true"></div>
-<div class="inside">
-<h1>Ari Rosner builds custom software and AI agents.</h1>
+<div class="wrap">
+<div class="hero">
+<div>
+<h1>AR Coding builds custom software and AI agents.</h1>
 <p class="lead">Full-scale systems, automated workflows, integrations and apps, designed and built around how you work.</p>
-<div class="actions"><a class="button" href="mailto:softwaresav@gmail.com?subject=Software%20project">Email me about your project</a><a href="#how">See how it works</a></div>
+<div class="actions"><a class="button" href="mailto:softwaresav@gmail.com?subject=Software%20project">Email me about your project</a><a class="quiet" href="#how">See how it works</a></div>
 </div>
+<div class="hero-stage" data-stage="hero" aria-hidden="true"><img src="media/mark-evergreen.webp" alt="" width="1200" height="1200"></div>
+</div>
+<p class="spec mono"><span>AR Coding LLC</span><span>New York, USA</span><span>Written quotes in US dollars</span></p>
 </div>
 </header>
 <main id="main">
+<section class="statement"><div class="wrap">
+<p>AR Coding is the studio of Ari Rosner in New York. I started out building things for myself. Now I turn ideas into products people rely on every day, and I put AI on the busywork so people can focus on the human part.</p>
+</div></section>
 <section id="services" class="system"><div class="wrap">
 <div class="opener"><h2>Full-scale custom software</h2>
 <p class="intro">One system built around your business, from the screens people use down to the data underneath.</p></div>
 <div class="layers">
-<div class="stack"><div class="open" data-turn="media/system.turn"><img src="media/system.webp" alt="" width="960" height="1080"></div></div>
+<div class="pin" data-stage="layers" data-fill=".62" aria-hidden="true"></div>
 <ol>
-<li><h3>Apps people use</h3><p>Web, iPhone and Android apps for your team and your customers, all working from the same information.</p></li>
-<li><h3>AI agents that do the busywork</h3><p>They read, sort, draft and answer using your own documents and tools. You decide what needs a person’s approval.</p></li>
-<li><h3>Workflows that run themselves</h3><p>Approvals, reports, reminders and data entry happen on time, without anyone having to start them.</p></li>
-<li><h3>Integrations with your tools</h3><p>Payments, email, calendars, accounting and customer records stay in step, so nobody copies between them.</p></li>
-<li><h3>One place for your data</h3><p>A database underneath it all, with logins, permissions and backups, so everyone works from the same facts.</p></li>
+<li><p class="mono">Layer 5 of 5</p><h3>Apps people use</h3><p>Web, iPhone and Android apps for your team and your customers, all working from the same information.</p></li>
+<li><p class="mono">Layer 4 of 5</p><h3>AI agents that do the busywork</h3><p>They read, sort, draft and answer using your own documents and tools. You decide what needs a person’s approval.</p></li>
+<li><p class="mono">Layer 3 of 5</p><h3>Workflows that run themselves</h3><p>Approvals, reports, reminders and data entry happen on time, without anyone having to start them.</p></li>
+<li><p class="mono">Layer 2 of 5</p><h3>Integrations with your tools</h3><p>Payments, email, calendars, accounting and customer records stay in step, so nobody copies between them.</p></li>
+<li><p class="mono">Layer 1 of 5</p><h3>One place for your data</h3><p>A database underneath it all, with logins, permissions and backups, so everyone works from the same facts.</p></li>
 </ol>
 </div>
 </div></section>
 <section class="parts"><div class="wrap">
-<h2>Or start with one part</h2>
-<p class="intro">You don’t need a whole system. I build each of these on its own, to fit the tools you already have.</p>
-<div class="service"><div class="turn" data-turn="media/ai.turn"><img src="media/ai.webp" alt="" width="760" height="760" loading="lazy"></div><div class="about"><div class="fit"><h3 class="word w1">AI agents</h3></div>
-<p>Assistants that research, draft, sort requests and answer questions, working from your own documents and tools.</p>
-<p>Includes limits on what the agent can see and do, approval steps for a person, and testing against real examples.</p></div></div>
-<div class="service"><div class="turn" data-turn="media/workflow.turn"><img src="media/workflow.webp" alt="" width="760" height="760" loading="lazy"></div><div class="about"><div class="fit"><h3 class="word w2">Workflows</h3></div>
-<p>The steps your team repeats by hand, turned into software: approvals, invoices, reports, reminders and handoffs.</p>
-<p>Includes a record of every run, and an alert when something needs a person.</p></div></div>
-<div class="service"><div class="turn" data-turn="media/hub.turn"><img src="media/hub.webp" alt="" width="760" height="760" loading="lazy"></div><div class="about"><div class="fit"><h3 class="word w3">Integrations</h3></div>
-<p>Your tools connected to each other, so information moves between them without copying and pasting.</p>
-<p>Includes links to services that offer an API, custom APIs of your own, and moving data out of older systems.</p></div></div>
-<ul class="apps">
-<li><div class="turn" data-turn="media/dash.turn"><img src="media/dash.webp" alt="" width="760" height="760" loading="lazy"></div><h3>Web apps</h3><p>Customer portals, booking systems, dashboards and internal tools that run in the browser.</p></li>
-<li><div class="turn" data-turn="media/phone.turn"><img src="media/phone.webp" alt="" width="760" height="760" loading="lazy"></div><h3>Mobile apps</h3><p>iPhone and Android apps, from the first sketch to the App Store and Google Play.</p></li>
-<li><div class="turn" data-turn="media/browser.turn"><img src="media/browser.webp" alt="" width="760" height="760" loading="lazy"></div><h3>Websites</h3><p>A fast site for your business, designed from scratch and launched on your own domain.</p></li>
+<div class="head"><h2>Or start with one part</h2>
+<p class="intro">You don’t need a whole system. I build each of these on its own, to fit the tools you already have.</p></div>
+<ul class="grid">
+<li><h3>AI agents</h3><p>Assistants that research, draft, sort requests and answer questions, working from your own documents and tools.</p><p>Includes limits on what the agent can see and do, approval steps for a person, and testing against real examples.</p></li>
+<li><h3>Workflows</h3><p>The steps your team repeats by hand, turned into software: approvals, invoices, reports, reminders and handoffs.</p><p>Includes a record of every run, and an alert when something needs a person.</p></li>
+<li><h3>Integrations</h3><p>Your tools connected to each other, so information moves between them without copying and pasting.</p><p>Includes links to services that offer an API, custom APIs of your own, and moving data out of older systems.</p></li>
+<li><h3>Web apps</h3><p>Customer portals, booking systems, dashboards and internal tools that run in the browser.</p></li>
+<li><h3>Mobile apps</h3><p>iPhone and Android apps, from the first sketch to the App Store and Google Play.</p></li>
+<li><h3>Websites</h3><p>A fast site for your business, designed from scratch and launched on your own domain.</p></li>
 </ul>
-<p class="intro after">Each project is a one-time piece of work with a fixed scope. Your quote lists exactly what you get.</p>
+<p class="after">Each project is a one-time piece of work with a fixed scope. Your quote lists exactly what you get.</p>
 </div></section>
-<section id="how" class="band"><div class="wrap">
-<h2>How a project works</h2>
+<section id="how" class="how"><div class="wrap">
+<div class="head"><h2>How a project works</h2></div>
 <ol class="steps">
-<li><h3>You tell me what you need</h3><p>Send an email describing the problem, who it’s for and any deadline. This costs nothing.</p></li>
-<li><h3>I send a written quote</h3><p>It covers the scope, the price in US dollars, the delivery date and when payments are due.</p></li>
-<li><h3>I build it</h3><p>Work starts once you accept the quote. You see progress along the way and can give feedback.</p></li>
-<li><h3>You get the finished work</h3><p>I deliver it online as live software, with a license to use it. Nothing is shipped by mail.</p></li>
+<li><p class="mono">Step 1</p><h3>You tell me what you need</h3><p>Send an email describing the problem, who it’s for and any deadline. This costs nothing.</p></li>
+<li><p class="mono">Step 2</p><h3>I send a written quote</h3><p>It covers the scope, the price in US dollars, the delivery date and when payments are due.</p></li>
+<li><p class="mono">Step 3</p><h3>I build it</h3><p>Work starts once you accept the quote. You see progress along the way and can give feedback.</p></li>
+<li><p class="mono">Step 4</p><h3>You get the finished work</h3><p>I deliver it online as live software, with a license to use it. Nothing is shipped by mail.</p></li>
 </ol>
 </div></section>
-<section id="pricing"><div class="wrap split">
+<section id="pricing" class="pricing"><div class="wrap split">
 <h2>Pricing and payment</h2>
 <dl class="facts">
 <div><dt>Every project is quoted in US dollars (USD)</dt><dd>The price depends on the scope, so you get a written quote first. You pay nothing until you accept it, and the price changes only if you ask for something new and agree to the added cost in writing.</dd></div>
@@ -93,16 +99,23 @@
 <div><dt>Refunds and cancellations</dt><dd>Cancel before work starts and you get a full refund. Cancel later and I refund the part of the work that isn’t done yet. <a href="refunds.html">Read the full refund and cancellation policy</a>.</dd></div>
 </dl>
 </div></section>
-<section id="contact" class="contact"><div class="wrap">
+<section id="contact" class="contact-band"><div class="wrap contact">
+<div>
 <h2>Tell me what you want built</h2>
 <a class="big" href="mailto:softwaresav@gmail.com?subject=Software%20project">softwaresav@gmail.com</a>
 <p>Use this address for new projects, questions about current work, billing and refunds. You can also reach me on <a href="https://www.linkedin.com/in/aaron-rosner/">LinkedIn</a>. I’m based in New York, USA, and my legal name is Aaron Daniel Rosner.</p>
+</div>
+<div class="contact-stage" data-stage="contact" aria-hidden="true"></div>
 </div></section>
 </main>
 <footer>
-<div class="wrap">
-<p>Ari Rosner is Aaron Daniel Rosner, an independent software developer.<br>New York, USA. <a href="mailto:softwaresav@gmail.com">softwaresav@gmail.com</a><br>© 2026 Aaron Daniel Rosner. All rights reserved.</p>
-<nav aria-label="Policies">
+<div class="wrap foot">
+<div>
+<a class="logo" href="./" aria-label="AR Coding, home"><svg viewBox="0 0 104 100" aria-hidden="true"><path fill-rule="evenodd" d="M0 100 44 0h26a28 28 0 0 1 13.19 52.7L104 100H86.52L67.16 56H36.84L17.48 100ZM60 16h10a12 12 0 0 1 0 24H60Z"/></svg>AR Coding</a>
+<p>AR Coding LLC, the studio of Ari Rosner (Aaron Daniel Rosner).<br>New York, USA. <a href="mailto:softwaresav@gmail.com">softwaresav@gmail.com</a><br>© 2027 AR Coding LLC. All rights reserved.</p>
+</div>
+<nav aria-label="Policies and brand">
+<a href="brand.html">Brand system</a>
 <a href="terms.html">Terms of service</a>
 <a href="refunds.html">Refunds and cancellations</a>
 <a href="privacy.html">Privacy policy</a>

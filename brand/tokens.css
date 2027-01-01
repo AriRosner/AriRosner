@@ -1,0 +1,17 @@
+/* AR Coding colour, type and grid tokens. The palette is dark only. */
+:root{
+  color-scheme:dark;
+  --ink:#06110D;
+  --deep:#030A08;
+  --evergreen:#0B2A21;
+  --raised:#123A2D;
+  --emerald:#0E7C5A;
+  --signal:#35F2A0;
+  --porcelain:#F4F5F0;
+  --fog:#C9D2CB;
+  --moss:#9DB5A9;
+  --display:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --u:2rem;
+}
