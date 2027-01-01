@@ -16,6 +16,7 @@
 <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>try{if(!sessionStorage.arc&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("opening");window.openingGuard=setTimeout(function(){document.documentElement.classList.toggle("opening",false)},5000)}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AR Coding","legalName":"AR Coding LLC","founder":{"@type":"Person","name":"Aaron Daniel Rosner","alternateName":"Ari Rosner"},"description":"Custom software, AI agents, automated workflows, integrations, web apps, mobile apps and websites, built to a written quote in US dollars.","url":"https://arirosner.github.io/AriRosner/","email":"softwaresav@gmail.com","logo":"https://arirosner.github.io/AriRosner/brand/ar-coding-mark.svg","image":"https://arirosner.github.io/AriRosner/share.png","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"currenciesAccepted":"USD","sameAs":["https://github.com/AriRosner","https://www.linkedin.com/in/aaron-rosner/"]}</script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
@@ -23,7 +24,7 @@
 <script src="vendor/lenis.min.js" defer></script>
 <script src="js/site.js" type="module"></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="stage" aria-hidden="true"></canvas>
 <header>
@@ -41,8 +42,8 @@
 <div class="hero">
 <div>
 <h1>AR Coding builds custom software and AI agents.</h1>
-<p class="lead">Full-scale systems, automated workflows, integrations and apps, designed and built around how you work.</p>
-<div class="actions"><a class="button" href="mailto:softwaresav@gmail.com?subject=Software%20project">Email me about your project</a><a class="quiet" href="#how">See how it works</a></div>
+<p class="lead">Complete systems, AI agents, integrations and applications, engineered around the way your business operates.</p>
+<div class="actions"><a class="button" href="mailto:softwaresav@gmail.com?subject=Software%20project">Request a quote</a><a class="quiet" href="#how">How a project runs</a></div>
 </div>
 <div class="hero-stage" data-stage="hero" aria-hidden="true"><img src="media/mark-evergreen.webp" alt="" width="1200" height="1200"></div>
 </div>
@@ -51,59 +52,59 @@
 </header>
 <main id="main">
 <section class="statement"><div class="wrap">
-<p>AR Coding is the studio of Ari Rosner in New York. I started out building things for myself. Now I turn ideas into products people rely on every day, and I put AI on the busywork so people can focus on the human part.</p>
+<p>AR Coding is an independent software studio in New York, founded by Ari Rosner. We design and build the systems a business runs on, and we put AI to work on the routine tasks that fill a team’s day.</p>
 </div></section>
 <section id="services" class="system"><div class="wrap">
 <div class="opener"><h2>Full-scale custom software</h2>
-<p class="intro">One system built around your business, from the screens people use down to the data underneath.</p></div>
+<p class="intro">A single system built for your business, from the interfaces your people use to the database beneath them.</p></div>
 <div class="layers">
 <div class="pin" data-stage="layers" data-fill=".62" aria-hidden="true"></div>
 <ol>
-<li><p class="mono">Layer 5 of 5</p><h3>Apps people use</h3><p>Web, iPhone and Android apps for your team and your customers, all working from the same information.</p></li>
-<li><p class="mono">Layer 4 of 5</p><h3>AI agents that do the busywork</h3><p>They read, sort, draft and answer using your own documents and tools. You decide what needs a person’s approval.</p></li>
-<li><p class="mono">Layer 3 of 5</p><h3>Workflows that run themselves</h3><p>Approvals, reports, reminders and data entry happen on time, without anyone having to start them.</p></li>
-<li><p class="mono">Layer 2 of 5</p><h3>Integrations with your tools</h3><p>Payments, email, calendars, accounting and customer records stay in step, so nobody copies between them.</p></li>
-<li><p class="mono">Layer 1 of 5</p><h3>One place for your data</h3><p>A database underneath it all, with logins, permissions and backups, so everyone works from the same facts.</p></li>
+<li><p class="mono">Layer 5 of 5</p><h3>Applications</h3><p>Web, iOS and Android applications for your staff and your customers, all drawing on the same records.</p></li>
+<li><p class="mono">Layer 4 of 5</p><h3>AI agents</h3><p>Agents read, classify, draft and respond using your own documents and tools. You decide which actions require a person’s approval.</p></li>
+<li><p class="mono">Layer 3 of 5</p><h3>Automated workflows</h3><p>Approvals, reports, reminders and data entry run on schedule, with no one needed to start them.</p></li>
+<li><p class="mono">Layer 2 of 5</p><h3>Integrations</h3><p>Payments, email, calendars, accounting and customer records stay synchronized, which removes manual re-entry.</p></li>
+<li><p class="mono">Layer 1 of 5</p><h3>Data</h3><p>One database underneath, with authentication, permissions and backups, so every part of the business works from the same facts.</p></li>
 </ol>
 </div>
 </div></section>
 <section class="parts"><div class="wrap">
-<div class="head"><h2>Or start with one part</h2>
-<p class="intro">You don’t need a whole system. I build each of these on its own, to fit the tools you already have.</p></div>
+<div class="head"><h2>Or commission a single part</h2>
+<p class="intro">A full system is not a requirement. Each of the following is available as a standalone project, built to work with the tools you already have.</p></div>
 <ul class="grid">
-<li><h3>AI agents</h3><p>Assistants that research, draft, sort requests and answer questions, working from your own documents and tools.</p><p>Includes limits on what the agent can see and do, approval steps for a person, and testing against real examples.</p></li>
-<li><h3>Workflows</h3><p>The steps your team repeats by hand, turned into software: approvals, invoices, reports, reminders and handoffs.</p><p>Includes a record of every run, and an alert when something needs a person.</p></li>
-<li><h3>Integrations</h3><p>Your tools connected to each other, so information moves between them without copying and pasting.</p><p>Includes links to services that offer an API, custom APIs of your own, and moving data out of older systems.</p></li>
-<li><h3>Web apps</h3><p>Customer portals, booking systems, dashboards and internal tools that run in the browser.</p></li>
-<li><h3>Mobile apps</h3><p>iPhone and Android apps, from the first sketch to the App Store and Google Play.</p></li>
-<li><h3>Websites</h3><p>A fast site for your business, designed from scratch and launched on your own domain.</p></li>
+<li><h3>AI agents</h3><p>Agents that research, draft, triage requests and answer questions from your own documents and systems.</p><p>Delivered with defined access limits, human approval steps and testing against real cases.</p></li>
+<li><h3>Workflows</h3><p>Repeated manual processes rebuilt as software: approvals, invoicing, reporting, reminders and handoffs.</p><p>Every run is logged, and exceptions are flagged for a person to review.</p></li>
+<li><h3>Integrations</h3><p>Connections between the systems you already use, so that information moves between them without manual copying.</p><p>Covers third-party APIs, custom APIs and migration from legacy systems.</p></li>
+<li><h3>Web apps</h3><p>Customer portals, booking systems, dashboards and internal tools, delivered in the browser.</p></li>
+<li><h3>Mobile apps</h3><p>iOS and Android applications, from first concept to release on the App Store and Google Play.</p></li>
+<li><h3>Websites</h3><p>Fast, custom-designed websites, launched on your own domain.</p></li>
 </ul>
-<p class="after">Each project is a one-time piece of work with a fixed scope. Your quote lists exactly what you get.</p>
+<p class="after">Every engagement is a fixed-scope project. The written quote specifies each deliverable.</p>
 </div></section>
 <section id="how" class="how"><div class="wrap">
-<div class="head"><h2>How a project works</h2></div>
+<div class="head"><h2>How a project runs</h2></div>
 <ol class="steps">
-<li><p class="mono">Step 1</p><h3>You tell me what you need</h3><p>Send an email describing the problem, who it’s for and any deadline. This costs nothing.</p></li>
-<li><p class="mono">Step 2</p><h3>I send a written quote</h3><p>It covers the scope, the price in US dollars, the delivery date and when payments are due.</p></li>
-<li><p class="mono">Step 3</p><h3>I build it</h3><p>Work starts once you accept the quote. You see progress along the way and can give feedback.</p></li>
-<li><p class="mono">Step 4</p><h3>You get the finished work</h3><p>I deliver it online as live software, with a license to use it. Nothing is shipped by mail.</p></li>
+<li><p class="mono">Step 1</p><h3>You describe the project</h3><p>Email a description of the problem, the people it serves and any deadline. There is no charge for this step.</p></li>
+<li><p class="mono">Step 2</p><h3>You receive a written quote</h3><p>The quote sets out the scope, the price in US dollars, the delivery date and the payment schedule.</p></li>
+<li><p class="mono">Step 3</p><h3>We build it</h3><p>Work begins when you accept the quote. You see progress throughout, and your feedback shapes the result.</p></li>
+<li><p class="mono">Step 4</p><h3>The software is delivered</h3><p>Delivery is online, as working software with a license to use it. Nothing is shipped by mail.</p></li>
 </ol>
 </div></section>
 <section id="pricing" class="pricing"><div class="wrap split">
 <h2>Pricing and payment</h2>
 <dl class="facts">
-<div><dt>Every project is quoted in US dollars (USD)</dt><dd>The price depends on the scope, so you get a written quote first. You pay nothing until you accept it, and the price changes only if you ask for something new and agree to the added cost in writing.</dd></div>
-<div><dt>Pay by card</dt><dd>I accept Visa, Mastercard, American Express and Discover. Payments appear on your card statement as ARI ROSNER.</dd></div>
-<div><dt>Your card details stay with Stripe</dt><dd>Payments are processed by Stripe, a certified PCI Level 1 service provider, over an encrypted connection. I never see or store your full card number.</dd></div>
-<div><dt>The software is proprietary</dt><dd>I own the software I build, including its source code. Once you’ve paid in full, you have a license to use it for your business or yourself, with no end date and no further license fee. <a href="terms.html#license">Read the license terms</a>.</dd></div>
-<div><dt>Refunds and cancellations</dt><dd>Cancel before work starts and you get a full refund. Cancel later and I refund the part of the work that isn’t done yet. <a href="refunds.html">Read the full refund and cancellation policy</a>.</dd></div>
+<div><dt>Every project is quoted in US dollars (USD)</dt><dd>Pricing depends on scope, so each project begins with a written quote. Nothing is owed until you accept it, and the price changes only if you request additional work and agree to its cost in writing.</dd></div>
+<div><dt>Payment by card</dt><dd>Visa, Mastercard, American Express and Discover are accepted. Charges appear on card statements as ARI ROSNER.</dd></div>
+<div><dt>Card details are handled by Stripe</dt><dd>Payments are processed by Stripe, a certified PCI Level 1 service provider, over an encrypted connection. AR Coding never receives or stores a full card number.</dd></div>
+<div><dt>The software is proprietary</dt><dd>AR Coding retains ownership of the software it builds, including the source code. On payment in full you receive a perpetual license to use it for your business or yourself, with no further license fee. <a href="terms.html#license">Read the license terms</a>.</dd></div>
+<div><dt>Refunds and cancellations</dt><dd>A project cancelled before work begins is refunded in full. After that, the refund covers the portion of the work not yet performed. <a href="refunds.html">Read the refund and cancellation policy</a>.</dd></div>
 </dl>
 </div></section>
 <section id="contact" class="contact-band"><div class="wrap contact">
 <div>
-<h2>Tell me what you want built</h2>
+<h2>Tell us what you need built</h2>
 <a class="big" href="mailto:softwaresav@gmail.com?subject=Software%20project">softwaresav@gmail.com</a>
-<p>Use this address for new projects, questions about current work, billing and refunds. You can also reach me on <a href="https://www.linkedin.com/in/aaron-rosner/">LinkedIn</a>. I’m based in New York, USA, and my legal name is Aaron Daniel Rosner.</p>
+<p>Use this address for new projects, questions about current work, billing and refunds. AR Coding is also on <a href="https://www.linkedin.com/in/aaron-rosner/">LinkedIn</a>. AR Coding LLC is based in New York, USA, and is owned and operated by Aaron Daniel Rosner (Ari Rosner).</p>
 </div>
 <div class="contact-stage" data-stage="contact" aria-hidden="true"></div>
 </div></section>
@@ -112,7 +113,7 @@
 <div class="wrap foot">
 <div>
 <a class="logo" href="./" aria-label="AR Coding, home"><svg viewBox="0 0 104 100" aria-hidden="true"><path fill-rule="evenodd" d="M0 100 44 0h26a28 28 0 0 1 13.19 52.7L104 100H86.52L67.16 56H36.84L17.48 100ZM60 16h10a12 12 0 0 1 0 24H60Z"/></svg>AR Coding</a>
-<p>AR Coding LLC, the studio of Ari Rosner (Aaron Daniel Rosner).<br>New York, USA. <a href="mailto:softwaresav@gmail.com">softwaresav@gmail.com</a><br>© 2027 AR Coding LLC. All rights reserved.</p>
+<p>AR Coding LLC. Owned and operated by Aaron Daniel Rosner (Ari Rosner).<br>New York, USA. <a href="mailto:softwaresav@gmail.com">softwaresav@gmail.com</a><br>© 2027 AR Coding LLC. All rights reserved.</p>
 </div>
 <nav aria-label="Policies and brand">
 <a href="brand.html">Brand system</a>

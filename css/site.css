@@ -18,14 +18,15 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--ink);-webkit-text-size-adjust:100%;scroll-padding-top:2rem}
-body{margin:0;color:var(--porcelain);font:400 1.125rem/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip;
+/* The grid is on the root so that the depth field can sit between it and the text. */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:2rem;
   background:
     linear-gradient(var(--line-strong) 1px,#0000 1px) 0 0/calc(var(--u)*4) calc(var(--u)*4),
     linear-gradient(90deg,var(--line-strong) 1px,#0000 1px) 0 0/calc(var(--u)*4) calc(var(--u)*4),
     linear-gradient(var(--line) 1px,#0000 1px) 0 0/var(--u) var(--u),
     linear-gradient(90deg,var(--line) 1px,#0000 1px) 0 0/var(--u) var(--u),
     var(--ink)}
+body{margin:0;color:var(--porcelain);font:400 1.125rem/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1;text-wrap:balance}
@@ -40,6 +41,21 @@ img,svg,canvas{display:block}
 
 /* The mark is drawn on a fixed canvas above the page. It stays inside its [data-stage] box, so it never covers text. */
 #stage{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+/* Depth behind the text: registration marks that the page travels through. */
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* The mark can be dragged round. */
+.gl .hero-stage,.gl .contact-stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gl .grabbing{cursor:grabbing}
+
+/* The opening: the page waits out of sight while the mark is put together. */
+.opening .bar>*,.opening .hero>div:first-child,.opening .spec{visibility:hidden}
+/* The dive ends at the statement, which comes up under the last plates. */
+.diving main{margin-top:-80vh}
+.readout{position:fixed;z-index:3;left:50%;top:clamp(1.5rem,9vh,5.5rem);translate:-50% .5rem;display:flex;gap:.9rem;align-items:baseline;white-space:nowrap;
+  padding:.55rem .95rem;border:1px solid var(--rule);border-radius:.4rem;background:var(--deep);color:var(--signal);opacity:0;pointer-events:none;transition:opacity .25s,translate .35s var(--ease)}
+.readout b{font-weight:400;color:var(--porcelain)}
+.readout.low{top:auto;bottom:clamp(2rem,11vh,7rem)}
+.readout.on{opacity:1;translate:-50% 0}
 
 /* Header */
 .bar{display:flex;flex-wrap:wrap;gap:.75rem 2.5rem;align-items:center;justify-content:space-between;padding-block:1.75rem}
@@ -89,7 +105,10 @@ img,svg,canvas{display:block}
 .parts,.how,.pricing{padding-block:var(--section)}
 .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem var(--u);align-items:end;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-strong)}
-.grid li{padding:2rem 2rem 2.5rem 0;border-bottom:1px solid var(--rule)}
+.grid li{padding:2rem 2rem 2.5rem 0;border-bottom:1px solid var(--rule);position:relative}
+.grid li::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(24rem circle at var(--mx,50%) var(--my,50%),rgb(53 242 160/.12),#0000 70%)}
+.grid:hover li::after{opacity:1}
 .grid li:not(:nth-child(3n+1)){padding-left:2rem;border-left:1px solid var(--rule)}
 .grid h3{font-size:clamp(1.6rem,2.3vw,2.25rem);line-height:1.05}
 .grid p{margin-top:1rem;line-height:1.5}
@@ -159,6 +178,9 @@ footer{background:var(--deep)}
 .text li+li{margin-top:.45rem}
 .text li::marker{color:var(--signal)}
 .text strong{font-weight:650}
+/* Clause numbers */
+.text .n{display:inline-block;min-width:2.6em;margin-right:.35em;font:400 .74em/1 var(--mono);color:var(--moss)}
+.text h2 .n{min-width:0;margin-right:.6em;font-size:.5em;color:var(--signal);vertical-align:.45em}
 .text dl>div+div{margin-top:1.1rem}
 .text dt{font-weight:650}
 
@@ -192,6 +214,9 @@ footer{background:var(--deep)}
   .body{margin-top:2.75rem}
   .body>nav{position:static;max-height:none}
   .short{padding:1.5rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
